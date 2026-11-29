@@ -18,13 +18,10 @@ import { useKQ } from "@/lib/kq/store";
 import type { Role } from "@/lib/kq/types";
 
 export const Route = createFileRoute("/login")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    role: (["farmer", "officer", "admin"] as const).includes(
-      search["role"] as Role,
-    )
-      ? (search["role"] as Role)
-      : ("farmer" as Role),
-  }),
+  validateSearch: (search: Record<string, unknown>): { role?: Role } =>
+    (["farmer", "officer", "admin"] as const).includes(search["role"] as Role)
+      ? { role: search["role"] as Role }
+      : {},
   head: () => ({
     meta: [
       { title: "Login — KISANQUEUE" },
@@ -44,7 +41,7 @@ export const Route = createFileRoute("/login")({
 });
 
 function LoginPage() {
-  const { role } = Route.useSearch();
+  const role = Route.useSearch().role ?? "farmer";
   const { farmers, login } = useKQ();
   const navigate = useNavigate();
   const [farmerId, setFarmerId] = useState(farmers[0]?.id ?? "");
@@ -63,7 +60,7 @@ function LoginPage() {
     } else {
       login(r);
       toast.success(`Signed in as ${r}`);
-      void navigate({ to: r === "officer" ? "/officer/dashboard" : "/admin/dashboard" });
+      void navigate({ to: "/" });
     }
   };
 

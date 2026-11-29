@@ -125,7 +125,7 @@ export function RoleGuard({
   const navigate = useNavigate();
   const ok = session?.role === role;
   useEffect(() => {
-    if (!ok) void navigate({ to: "/login" });
+    if (!ok) void navigate({ to: "/login", search: {} });
   }, [ok, navigate]);
   if (!ok) return null;
   return <>{children}</>;

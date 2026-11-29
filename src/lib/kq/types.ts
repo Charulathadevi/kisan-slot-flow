@@ -6,7 +6,7 @@ export interface Farmer {
   id: string;
   name: string;
   mobile: string;
-  email?: string;
+  email?: string | undefined;
   idRefMasked: string;
   district: string;
   taluk: string;
@@ -51,8 +51,8 @@ export interface Product {
   expectedProcurementDate: string;
   grade: string;
   storage: string;
-  documentName?: string;
-  imageName?: string;
+  documentName?: string | undefined;
+  imageName?: string | undefined;
 }
 
 export type RequestStatus =
@@ -69,7 +69,7 @@ export interface ProcurementRequest {
   preferredDate: string;
   status: RequestStatus;
   createdAt: string;
-  remarks?: string;
+  remarks?: string | undefined;
 }
 
 export type AppointmentStatus =
@@ -112,10 +112,10 @@ export interface RescheduleRequest {
   farmerId: string;
   reason: string;
   explanation: string;
-  proofName?: string;
+  proofName?: string | undefined;
   requestedDate: string;
   status: "Pending" | "Approved" | "Rejected";
-  officerRemarks?: string;
+  officerRemarks?: string | undefined;
   createdAt: string;
 }
 
@@ -132,7 +132,7 @@ export interface ProcurementRecord {
 
 export interface AppNotification {
   id: string;
-  farmerId?: string;
+  farmerId?: string | undefined;
   role: Role | "all";
   title: string;
   body: string;
@@ -157,6 +157,6 @@ export interface KQState {
   records: ProcurementRecord[];
   notifications: AppNotification[];
   auditLogs: AuditLog[];
-  session: { role: Role; farmerId?: string; name: string } | null;
+  session: { role: Role; farmerId?: string | undefined; name: string } | null;
   lang: Lang;
 }
